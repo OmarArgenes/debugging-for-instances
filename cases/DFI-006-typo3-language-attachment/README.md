@@ -7,6 +7,8 @@
 **Stack:** TYPO3 12.4.36, Powermail, multilingual product/download flow  
 **Outcome:** failure reproduced; visible page configuration falsified as sole cause; backend selection logic remained unresolved
 
+> **Sanitization note:** client, site and product identifiers were replaced with `<placeholders>`. The diagnostic logic and observed results are unchanged.
+
 ## Observable problem
 
 The English data-sheet request produced an English form/email flow, but the attachment was the German technical data sheet.

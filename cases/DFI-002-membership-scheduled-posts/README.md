@@ -7,6 +7,8 @@
 **Stack:** WordPress, BuddyBoss Scheduled Posts, WooCommerce Memberships, AJAX, WPCode/custom PHP  
 **Outcome:** resolved and positively verified
 
+> **Sanitization note:** client, site and product identifiers were replaced with `<placeholders>`. The diagnostic logic and observed results are unchanged.
+
 ## Observable problem
 
 An active Premium member received:

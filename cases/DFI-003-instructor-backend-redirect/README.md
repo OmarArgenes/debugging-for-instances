@@ -7,6 +7,8 @@
 **Stack:** WordPress, LearnDash Instructor Role  
 **Outcome:** redirect origin identified; the generic backend restriction was intentionally kept in place
 
+> **Sanitization note:** client, site and product identifiers were replaced with `<placeholders>`. The diagnostic logic and observed results are unchanged.
+
 ## Observable problem
 
 An Instructor account was redirected away from WordPress backend URLs even though the required workflow needed a narrowly scoped backend editor.
