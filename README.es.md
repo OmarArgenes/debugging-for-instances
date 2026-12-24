@@ -1,10 +1,14 @@
 # Debugging for Instances (DFI)
 
+**Decisiones basadas en evidencia ante propuestas de la IA**
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22986103.svg)](https://doi.org/10.5281/zenodo.22986103) [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7371--1384-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0009-7371-1384)
 
 **Debugging for Instances (DFI)** es una propuesta metodológica de diagnóstico y depuración de software asistida por inteligencia artificial y basada en evidencia observable del sistema real.
 
 > **Principio central:** la IA propone. La evidencia decide. El ingeniero controla.
+
+DFI ayuda a decidir cuándo aceptar, comprobar o rechazar lo que propone una IA, **antes de actuar**. Se desarrolla y se prueba primero en el diagnóstico de software. No se sabe todavía si funciona en otros campos.
 
 ## Publicación canónica
 
@@ -41,7 +45,9 @@ DFI está planteado para investigaciones en WordPress/CMS, frontend, Angular, Re
 
 DFI v1.0 es una **propuesta metodológica fundacional**. Las mejoras esperadas en tiempo de diagnóstico, precisión, productividad, calidad, reducción de riesgo y reproducibilidad son hipótesis de investigación que deben ser sometidas a validación empírica controlada.
 
-Consulta [docs/validation.md](docs/validation.md).
+Seguir la evidencia no garantiza la verdad: puede ser incompleta o interpretarse mal. DFI busca que haya menos conclusiones sin respaldo y que otras personas puedan revisarlas.
+
+La principal pregunta abierta es si unas reglas de evidencia comprobables reducen las veces que un ingeniero acepta un diagnóstico falso de la IA. Aún no hay resultados. Consulta el [plan de validación](docs/validation.md) y los [trabajos relacionados](docs/related-work.md).
 
 ## Cómo documentar un caso
 
@@ -74,7 +80,7 @@ El ejemplo es educativo y no constituye un motor automático de análisis de cau
 
 ## Licencia
 
-La documentación DFI se distribuye bajo **CC BY-NC-ND 4.0**, en coherencia con la publicación fundacional. Los ejemplos de código de referencia se publican bajo licencia **MIT**. Consulta [LICENSE.md](LICENSE.md).
+Desde la versión 1.1, la documentación DFI se distribuye bajo **CC BY 4.0**: puedes compartirla, traducirla y adaptarla citando al autor. La publicación fundacional v1.0 sigue bajo CC BY-NC-ND 4.0. Los ejemplos de código de referencia se publican bajo licencia **MIT**. Consulta [LICENSE.md](LICENSE.md).
 
 ## Uso responsable
 

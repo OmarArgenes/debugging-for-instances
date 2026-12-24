@@ -1,0 +1,47 @@
+{
+  "dfiVersion": "1.1-draft",
+  "caseId": "DFI-DEMO-002",
+  "title": "Saved record shows an old value (fictional teaching record)",
+  "recordType": "demonstration",
+  "aiUsed": true,
+  "status": "resolved-verified",
+  "problem": { "expected": "The list shows the new value after saving.", "actual": "The list shows the previous value until a full reload." },
+  "timeline": { "startedAt": "2026-01-10T09:00:00Z", "causeAt": "2026-01-10T09:24:00Z" },
+  "hypotheses": [
+    { "id": "H1", "statement": "The API returns the old value.", "proposedBy": "ai", "state": "rejected" },
+    { "id": "H2", "statement": "The client store is not updated after saving.", "proposedBy": "engineer", "state": "supported" }
+  ],
+  "tests": [
+    {
+      "id": "P1",
+      "question": "Which value does the API return after saving?",
+      "procedure": "Read the response of the list request in the Network panel.",
+      "predictions": { "H1": "old value in the response", "H2": "new value in the response" },
+      "registeredAt": "2026-01-10T09:05:00Z",
+      "executedAt": "2026-01-10T09:08:00Z",
+      "effect": "read-only",
+      "evidence": "The response contains the new value.",
+      "artifacts": [{ "path": "evidence/P1-response.txt", "sha256": "aae768589a1034ae8c91d6cd5e60cf5ed7df65cc0944cfb8c2ca930aacf8f2a5" }],
+      "interpretation": "H1 rejected; H2 retained."
+    },
+    {
+      "id": "P2",
+      "question": "Does the store hold the new value after saving?",
+      "procedure": "Log the store value after the save handler finishes.",
+      "predictions": { "H1": "store matches the response", "H2": "store keeps the old value" },
+      "registeredAt": "2026-01-10T09:12:00Z",
+      "executedAt": "2026-01-10T09:20:00Z",
+      "effect": "reversible",
+      "evidence": "The store keeps the old value.",
+      "artifacts": [{ "path": "evidence/P2-store.txt", "sha256": "f2ec197bb941fdd1015b1a0d5097b4e798ae0f8e904ea20a565d92e70d8a1829" }],
+      "interpretation": "H2 supported."
+    }
+  ],
+  "aiLedger": [
+    { "id": "A1", "model": "example-model", "kind": "hypothesis", "proposal": "The API is serving a cached response.", "decision": "accepted", "reason": "Cheap to test with a read-only probe.", "outcome": "incorrect", "evidence": ["P1"] },
+    { "id": "A2", "model": "example-model", "kind": "correction", "proposal": "Clear the server cache.", "decision": "rejected", "reason": "Changes state and P1 already contradicts it.", "outcome": "incorrect", "evidence": ["P1"] }
+  ],
+  "conclusion": { "cause": "The save handler does not update the client store.", "hypothesis": "H2", "evidence": ["P1", "P2"], "alternativesNotExcluded": [] },
+  "correction": { "description": "Update the store with the save response.", "approvedBy": "engineer", "approvedAt": "2026-01-10T09:26:00Z", "appliedAt": "2026-01-10T09:35:00Z", "rollback": "Revert the commit." },
+  "verification": { "result": "passed", "at": "2026-01-10T09:40:00Z", "originalPathRetested": true, "reversalTest": "Reverting the change in a test environment brought the old value back." }
+}

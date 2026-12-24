@@ -1,0 +1,4 @@
+# Study answers must not reach this public repository before data collection ends
+experiments/
+outreach/
+**/KEY-do-not-share.json

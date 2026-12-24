@@ -1,0 +1,3 @@
+fictional teaching artifact
+save handler finished
+store.items[7].name = "old value"

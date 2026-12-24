@@ -9,7 +9,7 @@ This matrix describes the strength and preservation level of the first 17 histor
 | DFI-003 | HTTP 302 trace, destination, exact plugin class/method/file location | Origin verified; correction handled in DFI-014 | A- |
 | DFI-004 | Query Monitor timings, query count, SQL time, lifecycle timings, HTTP-call result | Exact slow callback unresolved | A- |
 | DFI-005 | Browser diagnostics, sanitized script probes, server-side integrity findings, remediation record | Partial remediation only; no clean-state certification | A- |
-| DFI-006 | Form IDs, request path, runtime cart value, file IDs/names, config falsification test | Failure reproduced; backend selection cause unresolved | A |
+| DFI-006 | Form IDs, request path, runtime cart value, file IDs/names, config falsification test | Failure reproduced; backend selection cause unresolved | A- |
 | DFI-007 | Exact TYPO3 table/error context, comparative TCA evidence, exact proposed override | Permanent change not executed in preserved session | A- |
 | DFI-008 | HTTP route/status matrix, response sizes, filesystem file validation, reversible rename | Plesk root symptom retested successfully | A |
 | DFI-009 | AJAX success response, rewrite rule, dependency exception diff, UI retest | Resolved and verified | A |
