@@ -12,6 +12,10 @@
 | Divergence point | The point at which two relevant execution or state paths begin to differ. |
 | Root cause | A cause sufficiently supported by evidence to explain the investigated behavior at the required scope. |
 | Tracing | Following evidence across components or layers. |
+| Prediction | The result each hypothesis implies for a test, written before the test runs. |
+| AI ledger | Record of AI proposals, engineer decisions and later outcomes. |
+| DFI Gate | Checkable rules a record must satisfy before claiming a cause, changing a system or closing as resolved. |
+| Reversal test | Undoing a correction in a safe environment to confirm that the symptom returns. |
 | Verification | Re-testing after correction to establish whether intended behavior is restored. |
 | Human-in-the-loop | Engineer supervision over AI proposals, execution decisions, risk, and final conclusions. |
 

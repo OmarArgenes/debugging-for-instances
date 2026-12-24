@@ -8,7 +8,8 @@
 - Technology stack:
 - Authorization / scope:
 - DFI mode:
-- Status: Open / Resolved / Unresolved
+- Record type: Prospective / Reconstructed / Demonstration
+- Status: Open / Unresolved / Partially diagnosed / Cause identified / Corrected, unverified / Recovered, cause unknown / Resolved and verified
 
 ## 2. Observable problem
 **Expected behavior**
@@ -74,13 +75,24 @@ What uncertainty is this test intended to reduce?
 
 ...
 
+**Prediction, written before running the test**
+- If H1 is true:
+- If H2 is true:
+- Registered at / executed at:
+
 **Risk / reversibility**
+
+Effect: read-only / reversible / persistent / evidence-destroying. If it can destroy evidence, what was preserved first?
 
 ...
 
 **Observed evidence**
 
 ...
+
+**Original artifact**
+- File inside the case folder:
+- SHA-256:
 
 **Interpretation**
 - H1: retained / weakened / rejected
@@ -89,6 +101,11 @@ What uncertainty is this test intended to reduce?
 **Next-best test rationale**
 
 ...
+
+### AI ledger
+| ID | Model and version | Proposal | Decision and reason | Outcome | Test |
+|---|---|---|---|---|---|
+| A1 | | | accepted / modified / rejected | correct / incorrect / undetermined | |
 
 ## 7. Cause / origin
 **Supported conclusion**
@@ -105,11 +122,13 @@ What uncertainty is this test intended to reduce?
 - Change:
 - Why this is minimal:
 - Rollback:
+- Approved by / at:
 
 ## 9. Verification
 - Original reproduction path:
 - Expected result:
 - Observed result:
+- Reversal test, if safe:
 - Neighboring / regression checks:
 - Temporary instrumentation removed:
 

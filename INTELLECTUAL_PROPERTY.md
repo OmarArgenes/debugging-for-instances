@@ -16,7 +16,7 @@ The following materials have a concrete, versioned expression and form part of t
 
 ## 2. Copyright
 
-The DFI documentation is distributed under **CC BY-NC-ND 4.0** unless a file states otherwise. Reference source-code examples are separately identified under the MIT License.
+From version 1.1, the DFI documentation is distributed under **CC BY 4.0** unless a file states otherwise. The foundational v1.0 publication remains under CC BY-NC-ND 4.0. Reference source-code examples are separately identified under the MIT License.
 
 Public licensing does not erase authorship. The canonical citation and author attribution must remain clear.
 

@@ -11,11 +11,23 @@
 - Add timing and diagnostic-path metrics.
 - Improve case schema and evidence artifact conventions.
 
+## v1.1 — Governing claims
+- DFI Gate, AI ledger and preserved artifacts.
+- Prospective cases, recorded while they happen.
+
 ## Research phase
-- Define a controlled incident corpus.
-- Compare appropriate baseline debugging with DFI conditions.
-- Report positive, negative, and inconclusive outcomes.
-- Analyze threats to validity and replication quality.
+From the human pilot on, each step depends on the previous one.
+
+1. **Agent-only pilot:** fifteen incidents, three conditions. On hold. Small checks showed few unsupported claims without the Gate, so it needs harder incidents. The human pilot does not wait for it.
+2. **Human pilot:** few participants, with an academic partner and ethics approval. Materials drafted; no one has used them.
+3. **Registered protocol**, preferably reviewed before data collection.
+4. **Main study:** do evidence rules reduce the acceptance of false AI diagnoses?
+5. **Independent replications** in several countries, with the package in Spanish, English and German.
+
+Publish positive, negative and inconclusive outcomes, and the incidents so that others can use them without adopting DFI.
+
+## Possible extensions
+Only after results in software, and with specialists in each field: education of beginners, human oversight of AI, and other areas of diagnosis.
 
 ## Future tooling
 - Explore a DFI Analyzer concept for case capture, hypothesis tracking, evidence linking, and verification.
