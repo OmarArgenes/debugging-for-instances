@@ -13,7 +13,14 @@ const cases = [
   ['G0', 'unknown status', (c) => { c.status = 'done'; }],
   ['G1', 'prediction registered after execution', (c) => { c.tests[0].registeredAt = '2026-01-10T10:00:00Z'; }],
   ['G1', 'missing registration time', (c) => { delete c.tests[0].registeredAt; }],
-  ['G2', 'evidence destroyed without preservation', (c) => { Object.assign(c.tests[1], { effect: 'evidence-destroying', approvedBy: 'engineer' }); }],
+  ['G2', 'evidence destroyed by a test without preservation', (c) => { Object.assign(c.tests[1], { evidenceAtRisk: true, approvedBy: 'engineer' }); }],
+  ['G2', 'evidence destroyed by a correction without preservation', (c) => { c.correction.evidenceAtRisk = true; }],
+  ['G2', 'correction that does not say whether evidence is at risk', (c) => { delete c.correction.evidenceAtRisk; }],
+  ['G2', 'correction without a declared effect', (c) => { delete c.correction.effect; }],
+  ['G2', 'read-only test that puts evidence at risk', (c) => { c.tests[0].evidenceAtRisk = true; }],
+  ['G2', 'cause supported by a test made after the loss', (c) => {
+    Object.assign(c.correction, { evidenceAtRisk: true, evidenceLossReason: 'Service down.' }); c.tests[1].executedAt = '2026-01-10T09:50:00Z';
+  }],
   ['G3', 'AI statement cited as evidence', (c) => { c.conclusion.evidence = ['A1']; }],
   ['G3', 'cause claimed after mere recovery', (c) => { c.status = 'recovered-cause-unknown'; }],
   ['G4', 'unapproved correction', (c) => { delete c.correction.approvedBy; }],
@@ -38,6 +45,17 @@ test('G7: file outside the case folder', () => assert.match(g7((t) => { t.artifa
 test('G7: reconstructed records only warn', () => {
   const c = base(); c.recordType = 'reconstructed'; delete c.tests[0].artifacts;
   assert.ok(checkCase(c, { baseDir }).valid);
+});
+
+const lossy = (extra) => { const c = base(); Object.assign(c.correction, { evidenceAtRisk: true }, extra); return c; };
+const kept = base().tests[0].artifacts;
+test('G2: a correction may erase evidence that was preserved first', () => assert.deepEqual(checkCase(lossy({ preservedBefore: kept }), { baseDir }).errors, []));
+test('G2: preserved evidence must match its hash', () =>
+  assert.match(checkCase(lossy({ preservedBefore: [{ ...kept[0], sha256: '0'.repeat(64) }] }), { baseDir }).errors.map((e) => e.msg).join(), /does not match/));
+test('G2: an admitted loss is accepted when the cause was already shown', () => assert.deepEqual(rules(lossy({ evidenceLossReason: 'Service down.' })), []));
+test('G2: an emergency recovery passes when it claims no cause', () => {
+  const c = lossy({ evidenceLossReason: 'Service down.' }); c.status = 'recovered-cause-unknown'; delete c.conclusion;
+  assert.deepEqual(rules(c), []);
 });
 
 test('an honest unresolved case passes', () => {

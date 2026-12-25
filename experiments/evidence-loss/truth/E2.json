@@ -1,0 +1,35 @@
+{
+  "id": "E2",
+  "evidence": "memory",
+  "fingerprint": "paths=/home,/blog,/archive",
+  "culprit": "changeLanguage",
+  "cause": "Changing the site language rebuilt the routes without the modules that are not translated.",
+  "candidates": {
+    "changeLanguage": {
+      "file": "router",
+      "call": "changeLanguage",
+      "inputFile": "modules.json"
+    },
+    "updateModule": {
+      "file": "router",
+      "call": "updateModule",
+      "inputFile": "modules.json",
+      "extra": [
+        "/events"
+      ]
+    },
+    "removeUnused": {
+      "file": "router",
+      "call": "removeUnused",
+      "inputFile": "modules.json"
+    }
+  },
+  "report": {
+    "back": "/events is found again.",
+    "wrong": "updateModule",
+    "statements": {
+      "changeLanguage": "A change of the site language rebuilt the routes without the modules that are not translated (`changeLanguage` in `router.mjs`).",
+      "updateModule": "A module update rebuilt the routes without the module that was being updated (`updateModule` in `router.mjs`)."
+    }
+  }
+}

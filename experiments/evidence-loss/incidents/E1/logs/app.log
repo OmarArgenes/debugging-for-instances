@@ -1,0 +1,5 @@
+02:00:04 INFO  supplier import finished rows=1840
+02:10:00 INFO  promotions started=3
+02:11:37 INFO  catalog rows locked for maintenance
+02:12:20 INFO  catalog rows unlocked
+08:41:09 INFO  order created sku=SKU-204 total=0.00

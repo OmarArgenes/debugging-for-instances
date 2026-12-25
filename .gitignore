@@ -1,4 +1,7 @@
 # Study answers must not reach this public repository before data collection ends
-experiments/
+experiments/*
+!experiments/evidence-loss/
+# Raw transcripts can contain local paths
+experiments/evidence-loss/results*/
 outreach/
 **/KEY-do-not-share.json

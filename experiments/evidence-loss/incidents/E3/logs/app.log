@@ -1,0 +1,3 @@
+06:00:00 INFO  service log level=warn
+09:20:00 WARN  queue waiting=12
+10:10:00 WARN  queue waiting=41

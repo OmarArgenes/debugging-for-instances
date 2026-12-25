@@ -47,7 +47,7 @@ DFI v1.0 es una **propuesta metodológica fundacional**. Las mejoras esperadas e
 
 Seguir la evidencia no garantiza la verdad: puede ser incompleta o interpretarse mal. DFI busca que haya menos conclusiones sin respaldo y que otras personas puedan revisarlas.
 
-La principal pregunta abierta es si unas reglas de evidencia comprobables reducen las veces que un ingeniero acepta un diagnóstico falso de la IA. Aún no hay resultados. Consulta el [plan de validación](docs/validation.md) y los [trabajos relacionados](docs/related-work.md).
+La principal pregunta abierta es si unas reglas de evidencia comprobables reducen las veces que un ingeniero acepta un diagnóstico falso de la IA. Aún no hay resultados con personas. Un [primer experimento con agentes de IA](experiments/evidence-loss/RESULTS.md) usó averías simuladas y no demuestra que DFI funcione en general. Consulta también la [teoría](theory/TEORIA.md), el [plan de validación](docs/validation.md) y los [trabajos relacionados](docs/related-work.md).
 
 ## Cómo documentar un caso
 

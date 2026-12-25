@@ -1,0 +1,8 @@
+14:20:01 ERROR stock did not answer in 3000 ms
+14:20:09 ERROR stock did not answer in 3000 ms
+14:20:15 INFO  payments ok 210 ms
+14:20:31 ERROR stock did not answer in 3000 ms
+14:20:40 INFO  shipping ok 95 ms
+14:20:52 ERROR stock did not answer in 3000 ms
+14:21:03 ERROR stock did not answer in 3000 ms
+14:21:03 WARN  checkout closed

@@ -1,0 +1,4 @@
+01:00:00 INFO  deploy finished release=8.2
+04:00:00 INFO  backup started
+04:07:12 ERROR backup stopped: no space left on device
+06:30:00 INFO  admin signed in

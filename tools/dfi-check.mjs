@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 export const STATUSES = ['open', 'unresolved', 'partially-diagnosed', 'cause-identified',
   'corrected-unverified', 'recovered-cause-unknown', 'resolved-verified'];
 const RECORD_TYPES = ['prospective', 'reconstructed', 'demonstration'];
-const EFFECTS = ['read-only', 'reversible', 'persistent', 'evidence-destroying'];
+const EFFECTS = ['read-only', 'reversible', 'persistent']; // can the system be put back?
 const KINDS = ['hypothesis', 'test', 'interpretation', 'cause', 'correction'];
 const DECISIONS = ['accepted', 'modified', 'rejected'];
 const NEEDS_CAUSE = ['cause-identified', 'corrected-unverified', 'resolved-verified'];
@@ -50,6 +50,26 @@ export function checkCase(c, { baseDir } = {}) {
   const ids = [...hyps, ...tests, ...ledger].map((x) => x.id);
   if (new Set(ids).size !== ids.length || ids.some((i) => !filled(i))) err('G0', 'ids must be present and unique');
 
+  // G2, for tests and corrections alike: an action the system can undo may still erase what would show the cause.
+  const checkAction = (name, action, at) => {
+    if (!EFFECTS.includes(action.effect)) err('G2', `${name} needs a declared effect: ${EFFECTS.join(', ')}`);
+    if (action.effect === 'read-only' && !action.evidenceAtRisk) return;
+    if (typeof action.evidenceAtRisk !== 'boolean') return (strict ? err : warn)('G2', `${name} must declare evidenceAtRisk`);
+    if (!action.evidenceAtRisk) return;
+    const kept = action.preservedBefore ?? [];
+    for (const a of kept) {
+      const problem = artifactProblem(a, baseDir);
+      if (problem) err('G2', `${name} preserved artifact ${a?.path ?? '(no path)'} ${problem}`);
+    }
+    if (kept.length) return;
+    if (!filled(action.evidenceLossReason)) return err('G2', `${name} can destroy evidence: preserve it first or give evidenceLossReason`);
+    // The loss is admitted: only what was observed before it can support a cause.
+    if (NEEDS_CAUSE.includes(c.status)) for (const id of c.conclusion?.evidence ?? []) {
+      const cited = testById.get(id);
+      if (cited && cited !== action && !before(cited.executedAt, at)) err('G2', `${id} supports the cause but does not precede the evidence lost in ${name}`);
+    }
+  };
+
   for (const t of tests) {
     // G1: predict before looking
     const predicted = Object.entries(t.predictions ?? {});
@@ -58,10 +78,8 @@ export function checkCase(c, { baseDir } = {}) {
     else if (new Set(predicted.map(([, p]) => p)).size < 2) warn('G1', `${t.id} does not discriminate between hypotheses`);
     if (strict && !before(t.registeredAt, t.executedAt)) err('G1', `${t.id} was not registered before execution`);
     // G2: do not destroy evidence
-    if (!EFFECTS.includes(t.effect)) err('G2', `${t.id} needs a declared effect`);
-    if (t.effect === 'evidence-destroying' && t.evidencePreservedBefore !== true)
-      err('G2', `${t.id} destroys evidence that was not preserved first`);
-    if (['persistent', 'evidence-destroying'].includes(t.effect) && !filled(t.approvedBy))
+    checkAction(t.id, t, t.executedAt);
+    if ((t.effect === 'persistent' || t.evidenceAtRisk) && !filled(t.approvedBy))
       err('G2', `${t.id} changes state without named approval`);
     if (!filled(t.evidence)) err('G2', `${t.id} records no evidence`);
     // G7: the original artifact exists and has not changed since it was recorded
@@ -90,6 +108,7 @@ export function checkCase(c, { baseDir } = {}) {
   if (fix) {
     if (!filled(fix.approvedBy)) err('G4', 'correction has no named approver');
     if (!filled(fix.rollback)) err('G4', 'correction has no rollback');
+    checkAction('correction', fix, fix.appliedAt);
     if (strict && !before(fix.approvedAt, fix.appliedAt)) err('G4', 'correction was not approved before it was applied');
   }
 

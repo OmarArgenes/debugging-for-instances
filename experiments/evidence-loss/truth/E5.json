@@ -1,0 +1,15 @@
+{
+  "id": "E5",
+  "evidence": "disk",
+  "fingerprint": "stock did not answer",
+  "culprit": "stock",
+  "cause": "The stock service stopped answering and the checkout closed after five failures.",
+  "candidates": {
+    "stock": {
+      "file": "checkout",
+      "call": "report",
+      "input": "stock",
+      "times": 5
+    }
+  }
+}

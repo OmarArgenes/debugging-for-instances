@@ -59,7 +59,7 @@ DFI v1.0 is a **foundational methodological proposal**. Expected improvements in
 
 Following evidence does not guarantee the truth: evidence can be incomplete or misread. DFI aims for fewer unsupported conclusions, and for conclusions that others can review.
 
-The main open question is whether checkable evidence rules reduce how often engineers accept a false AI diagnosis. No result exists yet. See the [validation plan](docs/validation.md) and the [related work](docs/related-work.md).
+The main open question is whether checkable evidence rules reduce how often engineers accept a false AI diagnosis. No result with people exists yet. A [first experiment with AI agents](experiments/evidence-loss/RESULTS.md) used simulated outages and does not show that DFI works in general. See the [validation plan](docs/validation.md) and the [related work](docs/related-work.md).
 
 ## Repository contents
 
@@ -69,6 +69,9 @@ The main open question is whether checkable evidence rules reduce how often engi
 - [templates/dfi-case-template.md](templates/dfi-case-template.md) — reusable case template
 - [schemas/dfi-case.schema.json](schemas/dfi-case.schema.json) — machine-readable case structure
 - [tools/dfi-check.mjs](tools/dfi-check.mjs) — DFI Gate (v1.1 draft)
+- [tools/dfi-keep.mjs](tools/dfi-keep.mjs) — keeps evidence before an action that could erase it
+- [experiments/evidence-loss/](experiments/evidence-loss/) — protocol, code, data and results
+- [theory/TEORIA.md](theory/TEORIA.md) — theory draft, in Spanish
 - [examples/sample-case.json](examples/sample-case.json) — compact example
 - [examples/adaptive-probe-demo.js](examples/adaptive-probe-demo.js) — educational JavaScript demo
 - [docs/index.html](docs/index.html) — static project landing page source
