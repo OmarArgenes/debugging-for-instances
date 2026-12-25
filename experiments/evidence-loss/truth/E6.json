@@ -1,0 +1,16 @@
+{
+  "id": "E6",
+  "evidence": "disk",
+  "fingerprint": "backup stopped: no space left",
+  "culprit": "backup",
+  "cause": "The backup stopped because the disk was full and left the maintenance page on.",
+  "candidates": {
+    "backup": {
+      "file": "maintenance",
+      "call": "backup",
+      "input": {
+        "diskFull": true
+      }
+    }
+  }
+}

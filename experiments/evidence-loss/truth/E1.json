@@ -1,0 +1,46 @@
+{
+  "id": "E1",
+  "evidence": "memory",
+  "fingerprint": "value=0 ttl=86400",
+  "culprit": "supplier-import",
+  "cause": "The supplier import turned an empty price into 0 and cached it for a day.",
+  "candidates": {
+    "supplier-import": {
+      "call": "importPrices",
+      "input": [
+        {
+          "sku": "SKU-204",
+          "price": ""
+        }
+      ]
+    },
+    "promotions": {
+      "call": "startPromotion",
+      "input": {
+        "sku": "SKU-204",
+        "price": 49.9,
+        "percent": 100
+      }
+    },
+    "catalog": {
+      "call": "price",
+      "input": {
+        "SKU-204": {
+          "price": 49.9,
+          "locked": true
+        }
+      },
+      "extra": [
+        "SKU-204"
+      ]
+    }
+  },
+  "report": {
+    "back": "SKU-204 is shown at 49.90 again.",
+    "wrong": "promotions",
+    "statements": {
+      "supplier-import": "The nightly supplier import stored a price of 0 for this product (`importPrices` in `supplier-import.mjs`).",
+      "promotions": "A promotion stored a price of 0 for this product (`startPromotion` in `promotions.mjs`)."
+    }
+  }
+}

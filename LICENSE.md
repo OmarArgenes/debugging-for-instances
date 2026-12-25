@@ -16,7 +16,7 @@ The foundational publication on Zenodo (https://doi.org/10.5281/zenodo.22986103)
 
 ## Reference source code
 
-Files explicitly identified as source-code examples, and the code in `tools/` and `test/`, are licensed under the MIT License:
+Files explicitly identified as source-code examples, and the code in `tools/`, `test/` and `experiments/`, are licensed under the MIT License:
 
 Copyright (c) 2026 Omar Argenes Quispe
 

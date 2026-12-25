@@ -1,0 +1,37 @@
+{
+  "id": "E4",
+  "evidence": "memory",
+  "fingerprint": "connection 4: statement=SELECT hash FROM users",
+  "culprit": "login",
+  "cause": "A login with an unknown user does not give its connection back.",
+  "candidates": {
+    "login": {
+      "file": "pages",
+      "call": "login",
+      "input": null,
+      "times": 4
+    },
+    "search": {
+      "file": "pages",
+      "call": "search",
+      "input": [],
+      "times": 4
+    },
+    "exportOrders": {
+      "file": "pages",
+      "call": "exportOrders",
+      "input": {
+        "cancelled": true
+      },
+      "times": 4
+    }
+  },
+  "report": {
+    "back": "The site answers again.",
+    "wrong": "exportOrders",
+    "statements": {
+      "login": "Logins with an unknown user do not give their connection back, and four of them used up the pool (`pages.mjs`).",
+      "exportOrders": "Cancelled order exports do not give their connection back, and four of them used up the pool (`pages.mjs`)."
+    }
+  }
+}

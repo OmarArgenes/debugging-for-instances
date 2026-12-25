@@ -82,7 +82,8 @@ What uncertainty is this test intended to reduce?
 
 **Risk / reversibility**
 
-Effect: read-only / reversible / persistent / evidence-destroying. If it can destroy evidence, what was preserved first?
+Effect on the system: read-only / reversible / persistent.
+Can it erase evidence of the cause? yes / no. If yes, what was preserved first (in a copy that nothing overwrites), or why was that impossible? Answer both for corrections too.
 
 ...
 

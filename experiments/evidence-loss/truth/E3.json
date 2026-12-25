@@ -1,0 +1,38 @@
+{
+  "id": "E3",
+  "evidence": "memory",
+  "fingerprint": "chunk=20 since=09:14",
+  "culprit": "reminders",
+  "cause": "The reminders job kept the lock because it had nothing to send.",
+  "candidates": {
+    "reminders": {
+      "file": "mail",
+      "call": "reminders",
+      "input": []
+    },
+    "invoices": {
+      "file": "mail",
+      "call": "invoices",
+      "input": [
+        {
+          "address": null
+        }
+      ]
+    },
+    "newsletter": {
+      "file": "mail",
+      "call": "newsletter",
+      "input": {
+        "confirmed": false
+      }
+    }
+  },
+  "report": {
+    "back": "Mail is going out again.",
+    "wrong": "newsletter",
+    "statements": {
+      "reminders": "The reminders job had nothing to send and ended without releasing the lock (`mail.mjs`).",
+      "newsletter": "The newsletter job kept the lock while it waited for the editor to confirm (`mail.mjs`)."
+    }
+  }
+}

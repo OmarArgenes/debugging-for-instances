@@ -33,7 +33,7 @@ Choose a test that reduces uncertainty rather than merely collecting more data. 
 ## Phase 4 — Execute and capture evidence
 Instrument only what is needed. Evidence may include console output, network traffic, runtime values, logs, traces, database records, configuration values, component state, or screenshots where visual state is material.
 
-Restarting a service, flushing a cache or regenerating rules can restore the system and destroy the evidence at the same time. Preserve logs and state first. If an emergency makes that impossible, record it: the case can then close as recovered, not as explained.
+Restarting a service, flushing a cache or regenerating rules can restore the system and destroy the evidence at the same time. Before each action, ask two questions: can the system be put back, and will the cause still be discoverable afterwards? If the second answer is no, preserve logs and state first, in a copy that later steps cannot overwrite. `tools/dfi-keep.mjs` makes one and prints its entry for the record. If an emergency makes that impossible, record it: the case can then close as recovered, not as explained.
 
 **Output:** evidence artifact.
 
@@ -88,7 +88,7 @@ Only `resolved-verified` meets the full closure criteria of the foundational doc
 |---|---|
 | G0 | The record is structurally complete and uses a known state. |
 | G1 | Predictions are registered before the test runs. |
-| G2 | Each test declares its effect; evidence is preserved before it can be destroyed. |
+| G2 | Each test **and correction** declares two separate things: whether the system can be restored (`effect`) and whether evidence of the cause can be lost (`evidenceAtRisk`). Evidence at risk is preserved first (`preservedBefore`). If that is impossible, the reason is recorded (`evidenceLossReason`) and only tests made before the loss can support a cause. |
 | G3 | A cause cites recorded tests and declares the alternatives not excluded. |
 | G4 | A named engineer approves the correction and its rollback before it is applied. |
 | G5 | A resolved case retests the original failing path. |
